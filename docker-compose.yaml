@@ -1,0 +1,58 @@
+version: '3'
+services:
+
+  db:
+    image: mysql:5.7.22
+    container_name: db
+    restart: unless-stopped
+    tty: true
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      SERVICE_TAGS: dev
+      SERVICE_NAME: mysql
+    volumes:
+      - dbdata:/var/lib/mysql/
+    networks:
+      - app-network
+
+  app:
+    build:
+      context: .
+      dockerfile: .docker/project/Dockerfile
+    container_name: app
+    restart: always
+    depends_on:
+      - db
+    environment:
+      APP_KEY: ${APP_KEY}
+    volumes:
+      - ./:/app
+    networks:
+      - app-network
+
+  # Nginx (Web Server)
+  webserver:
+    build:
+      context: .
+      dockerfile: ./.docker/nginx/Dockerfile
+    container_name: webserver
+    restart: unless-stopped
+    tty: true
+    depends_on:
+      - app
+    ports:
+      - "8080:80"
+      - "443:443"
+    volumes:
+      - ./:/var/www
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  dbdata:
+    driver: local
