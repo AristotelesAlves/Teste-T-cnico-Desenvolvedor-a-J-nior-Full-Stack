@@ -8,9 +8,12 @@ services:
     tty: true
     environment:
       MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USERNAME: ${DB_USERNAME}
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
       SERVICE_TAGS: dev
       SERVICE_NAME: mysql
+    ports:
+      - "3307:3306"
     volumes:
       - dbdata:/var/lib/mysql/
     networks:
@@ -28,6 +31,21 @@ services:
       APP_KEY: ${APP_KEY}
     volumes:
       - ./:/app
+    networks:
+      - app-network
+      
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - db
     networks:
       - app-network
 
