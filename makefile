@@ -14,7 +14,6 @@ php-bash:
 	docker exec -it $$(docker compose ps -q app) /bin/bash
 
 phpstan:
-	docker exec -it $$(docker compose ps -q app) composer require --dev phpstan/phpstan
 	docker exec -it $$(docker compose ps -q app) ./vendor/bin/phpstan analyse --memory-limit=512M
 
 
