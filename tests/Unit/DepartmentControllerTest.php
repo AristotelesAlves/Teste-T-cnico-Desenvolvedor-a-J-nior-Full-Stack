@@ -20,14 +20,18 @@ class DepartmentControllerTest extends TestCase
     public function test_it_create_department_duplicate(): void
     {
         $departmentOne = Departments::factory()->create(['name' => 'Department One']);
-        $departmentTwo = ['name' => 'Department Two'];
+        $departmentTwo = ['name' => 'Department One'];
 
-        $response = $this->putJson('/api/departments', $departmentTwo);
-        $response->assertStatus(400)
+        $response = $this->postJson('/api/departments', $departmentTwo);
+        $response->assertStatus(422)
                  ->assertJson(
                     [
-                        "Error" => "Departments",
-                        "Message" => "There is a department with his name"
+                        "message" => "The name has already been taken.",
+                        "errors" => [
+                            "name" => [
+                                "The name has already been taken."
+                            ]
+                        ]
                     ]
                     );
     }
