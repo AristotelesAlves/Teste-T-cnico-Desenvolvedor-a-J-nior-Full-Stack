@@ -54,7 +54,7 @@ class DepartmentsController extends Controller
 
     public function update(UpdateDepartments $request, int $id): JsonResponse
     {
-        $department = Departments::findOrFail($id);
+        $department = Departments::find($id);
 
         if(!$department)
         {
@@ -82,7 +82,7 @@ class DepartmentsController extends Controller
     public function destroy(int $id): JsonResponse
     {
 
-        $department = Departments::findOrFail($id);
+        $department = Departments::find($id);
 
         if(!$department)
         {
