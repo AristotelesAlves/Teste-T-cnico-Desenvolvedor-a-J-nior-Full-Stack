@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 use App\Models\Departments;
 use App\Http\Requests\StoreDepartments;
 use App\Http\Requests\UpdateDepartments;
@@ -12,7 +13,7 @@ use App\Http\Requests\UpdateDepartments;
 
 class DepartmentsController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): JsonResponse
     {
         $query = Departments::query();
 
@@ -23,7 +24,7 @@ class DepartmentsController extends Controller
         return response()->json($query->paginate(),Response::HTTP_OK);
     }
 
-    public function store(StoreDepartments $request)
+    public function store(StoreDepartments $request): JsonResponse
     {
         $data = $request->all();
         $result = Departments::create($data);
@@ -33,7 +34,7 @@ class DepartmentsController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    public function show($id)
+    public function show($id): JsonResponse
     {
         $department = Departments::where('id', $id)->first();
 
@@ -51,7 +52,7 @@ class DepartmentsController extends Controller
         return response()->json($department, Response::HTTP_OK);
     }
 
-    public function update(UpdateDepartments $request, $id)
+    public function update(UpdateDepartments $request, $id): JsonResponse
     {
         $department = Departments::findOrFail($id);
 
@@ -78,7 +79,7 @@ class DepartmentsController extends Controller
         );
     }
 
-    public function destroy($id)
+    public function destroy($id): JsonResponse
     {
 
         $department = Departments::findOrFail($id);
