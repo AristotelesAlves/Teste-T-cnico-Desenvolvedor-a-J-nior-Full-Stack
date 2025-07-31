@@ -13,6 +13,10 @@ php-bash:
 	echo "Opening Bash in the app container"
 	docker exec -it $$(docker compose ps -q app) /bin/bash
 
+phpstan:
+	docker exec -it $$(docker compose ps -q app) ./vendor/bin/phpstan analyse --memory-limit=512M
+
+
 migrate:
 	echo "Running migrations" && \
 	docker exec -it $$(docker compose ps -q app) php artisan migrate
