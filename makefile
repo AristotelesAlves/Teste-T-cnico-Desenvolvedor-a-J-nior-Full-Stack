@@ -2,6 +2,9 @@ start:
 	echo "Starting Docker containers" && \
 	docker compose up -d --build
 
+test:
+	docker exec -it $$(docker compose ps -q app) php artisan test
+
 stop:
 	echo "Stopping Docker containers" && \
 	docker compose down
