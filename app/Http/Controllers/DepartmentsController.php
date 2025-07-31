@@ -34,7 +34,7 @@ class DepartmentsController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    public function show($id): JsonResponse
+    public function show(int $id): JsonResponse
     {
         $department = Departments::where('id', $id)->first();
 
@@ -52,7 +52,7 @@ class DepartmentsController extends Controller
         return response()->json($department, Response::HTTP_OK);
     }
 
-    public function update(UpdateDepartments $request, $id): JsonResponse
+    public function update(UpdateDepartments $request, int $id): JsonResponse
     {
         $department = Departments::findOrFail($id);
 
@@ -79,7 +79,7 @@ class DepartmentsController extends Controller
         );
     }
 
-    public function destroy($id): JsonResponse
+    public function destroy(int $id): JsonResponse
     {
 
         $department = Departments::findOrFail($id);
