@@ -29,14 +29,12 @@ clear-cache:
 init:
 	docker compose up -d --build && \
 	docker exec -it $$(docker compose ps -q app) chown -R www-data:www-data storage && \
-	docker exec -it $$(docker compose ps -q app) php artisan migrate && \
-	docker exec -it $$(docker compose ps -q app) php artisan migrate:status && \
 	docker exec -it $$(docker compose ps -q app) php artisan key:generate && \
 	docker exec -it $$(docker compose ps -q app) php artisan config:clear && \
 	docker exec -it $$(docker compose ps -q app) php artisan route:clear && \
 	docker exec -it $$(docker compose ps -q app) php artisan view:clear && \
 	docker exec -it $$(docker compose ps -q app) php artisan cache:clear && \
-	docker exec -it $$(docker compose ps -q app) composer dump-autoload && \
+	docker exec -it $$(docker compose ps -q app) php artisan migrate && \
 	echo "Server initialized successfully!" && \
 	echo "Base URL: http://localhost:8080/api"
 
