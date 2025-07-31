@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Departments extends Model
 {   
+   /** @use HasFactory<\Database\Factories\DepartmentsFactory> */
     use HasFactory;
     use SoftDeletes;
 
