@@ -40,4 +40,22 @@ class ItensController extends Controller
         $result = Itens::create($data);
         return response()->json($result, Response::HTTP_OK);
     }
+
+    public function show(int $id): JsonResponse
+    {
+        $item = Itens::find($id);
+
+        if(!$item){
+            return response()->json(
+                [
+                    "Error" => "item",
+                    "Message" => "item not found"
+                ],
+                Response::HTTP_NOT_FOUND
+            );
+        }
+
+        return response()->json($item, Response::HTTP_OK);
+
+    }
 }
