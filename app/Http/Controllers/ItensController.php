@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Http\Request;
+use App\Models\Itens;
+use App\Http\Requests\StoreItens;
+use App\Http\Requests\UpdateItens;
+
+class ItensController extends Controller
+{
+    public function index(Request $request): JsonResponse
+    {
+        $query = Itens::query();
+
+        $filters = [
+            'name' => fn($value) => $query->where('name', 'like', '%' . $value . '%'),
+            'department_id' => fn($value) => $query->where('department_id', $value),
+            'status' => fn($value) => $query->where('status', $value),
+            'description' => fn($value) => $query->where('description', 'like', '%' . $value . '%'),
+            'orderBy' => fn($value) => $query->orderBy($value)
+        ];
+
+        foreach ($filters as $param => $action) {
+            if ($request->filled($param)) {
+                $action($request->input($param));
+            }
+        }
+
+        $perPage = $request->integer('limit', 15); 
+
+        return response()->json($query->paginate($perPage), Response::HTTP_OK);
+    }
+
+
+}
