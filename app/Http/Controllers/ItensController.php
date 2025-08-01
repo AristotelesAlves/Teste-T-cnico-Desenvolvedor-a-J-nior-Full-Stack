@@ -77,6 +77,29 @@ class ItensController extends Controller
             "Message" => "item updated success"
         ], Response::HTTP_OK);
     }
-
     
+    public function destroy(int $id): JsonResponse
+    {
+        $item = Itens::find($id);
+
+        if(!$item)
+        {
+            return response()->json(
+                [
+                    "Error" => "item update",
+                    "Message" => "item not found"
+                ],
+                Response::HTTP_NOT_FOUND
+            );
+        }
+
+        $item->delete();
+        return response()->json(
+            [
+                "Message" => "item deleted success"
+            ],
+            Response::HTTP_OK
+        );
+    }
+
 }
