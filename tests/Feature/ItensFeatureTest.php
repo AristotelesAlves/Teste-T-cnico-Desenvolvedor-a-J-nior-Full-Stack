@@ -213,5 +213,9 @@ class ItensFeatureTest extends TestCase
         $this->assertSoftDeleted('itens', ['id' => $item->id]);
     }
 
-
+    public function test_it_returns_not_found_for_invalid_delete_id(): void
+    {
+        $response = $this->deleteJson('/api/itens/999');
+        $response->assertStatus(404);
+    }
 }
