@@ -150,5 +150,20 @@ class ItensFeatureTest extends TestCase
             ]);
     }
 
+    public function test_list_items_filter_department_id(): void
+    {
+        $departmentA = Departments::factory()->create();
+        $departmentB = Departments::factory()->create();
+        Itens::factory()->count(3)->create(["department_id" => $departmentA->id]);
+        Itens::factory()->count(2)->create(["department_id" => $departmentB->id]);
+
+        $response = $this->getJson('/api/itens?department_id=' . $departmentA->id);
+        $response->assertOk()
+            ->assertJsonCount(3, 'data')
+            ->assertJsonFragment([
+                "department_id" => $departmentA->id
+            ]);
+    }
+
 
 }
