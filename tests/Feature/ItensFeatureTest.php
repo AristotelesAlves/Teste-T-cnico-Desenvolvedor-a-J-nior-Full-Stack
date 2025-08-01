@@ -197,5 +197,12 @@ class ItensFeatureTest extends TestCase
         ]);
     }
 
+    public function test_it_returns_not_found_for_invalid_update_id(): void
+    {
+        $updatedData = ['name' => 'New Name'];
+        $response = $this->putJson('/api/itens/999', $updatedData);
+        $response->assertStatus(404);
+    }
+
 
 }
