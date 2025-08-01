@@ -11,4 +11,5 @@
 
 
     Route::apiResource('departments', DepartmentsController::class);
+    Route::patch('/departments/{id}/status',[DepartmentsController::class, 'updateStatus']);
     Route::apiResource('items', ItemsController::class);
