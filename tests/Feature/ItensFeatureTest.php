@@ -116,5 +116,14 @@ class ItensFeatureTest extends TestCase
             ->assertJsonCount(5, 'data');
     }
 
+    public function test_list_items_with_pagination(): void
+    {
+        Itens::factory()->count(20)->create();
+
+        $response = $this->getJson('/api/itens?limit=5');
+        $response->assertOk()
+            ->assertJsonCount(5, 'data');
+    }
+
 
 }
