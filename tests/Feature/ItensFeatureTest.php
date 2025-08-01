@@ -166,4 +166,17 @@ class ItensFeatureTest extends TestCase
     }
 
 
+    public function test_show_a_single_item(): void
+    {
+        $item = Itens::factory()->create();
+
+        $response = $this->getJson('/api/itens/' . $item->id);
+        $response->assertOk()->assertJsonFragment([
+                                'name' => $item->name,
+                                'description' => $item->description,
+                                'quantity' => $item->quantity
+                            ]);
+    }
+
+
 }
