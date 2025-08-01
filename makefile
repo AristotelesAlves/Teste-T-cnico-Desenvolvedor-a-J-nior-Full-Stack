@@ -2,6 +2,9 @@ start:
 	echo "Starting Docker containers" && \
 	docker compose up -d --build
 
+test:
+	docker exec -it $$(docker compose ps -q app) php artisan test
+
 stop:
 	echo "Stopping Docker containers" && \
 	docker compose down
@@ -9,6 +12,10 @@ stop:
 php-bash:
 	echo "Opening Bash in the app container"
 	docker exec -it $$(docker compose ps -q app) /bin/bash
+
+phpstan:
+	docker exec -it $$(docker compose ps -q app) ./vendor/bin/phpstan analyse --memory-limit=512M
+
 
 migrate:
 	echo "Running migrations" && \

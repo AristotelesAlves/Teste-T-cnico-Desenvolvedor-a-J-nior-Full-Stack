@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateItems extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            "name" => "min:3|max:255|unique:items,name",
+            "description" => "nullable|min:3|max:255",  
+            "quantity" => "integer|min:0", 
+            "status" => "in:active,inactive",
+            "department_id" => "integer|exists:departments,id", 
+        ];
+    }
+}

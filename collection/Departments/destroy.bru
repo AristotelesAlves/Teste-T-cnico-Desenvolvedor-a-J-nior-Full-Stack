@@ -1,0 +1,15 @@
+meta {
+  name: destroy
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{BASE_URL}}/departments/1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
