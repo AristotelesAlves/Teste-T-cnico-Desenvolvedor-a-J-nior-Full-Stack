@@ -26,6 +26,7 @@ class StoreItens extends FormRequest
             "description" => "nullable|min:3|max:255",  
             "quantity" => "required|integer|min:0", 
             "department_id" => "required|integer|exists:departments,id", 
+            "status" => "in:active,inactive"
         ];
     }
 }
