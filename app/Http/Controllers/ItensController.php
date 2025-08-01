@@ -38,7 +38,7 @@ class ItensController extends Controller
     {
         $data = $request->all();
         $result = Itens::create($data);
-        return response()->json($result, Response::HTTP_OK);
+        return response()->json($result, Response::HTTP_CREATED);
     }
 
     public function show(int $id): JsonResponse
@@ -77,7 +77,7 @@ class ItensController extends Controller
             "Message" => "item updated success"
         ], Response::HTTP_OK);
     }
-    
+
     public function destroy(int $id): JsonResponse
     {
         $item = Itens::find($id);
