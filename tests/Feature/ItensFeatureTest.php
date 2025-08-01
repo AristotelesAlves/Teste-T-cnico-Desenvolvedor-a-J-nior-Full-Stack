@@ -184,5 +184,18 @@ class ItensFeatureTest extends TestCase
         $response->assertStatus(404);
     }
     
+    public function test_update_an_item(): void
+    {
+        $item = Itens::factory()->create(['name' => 'Old Name']);
+        $updatedData = ['name' => 'New Name'];
+
+        $response = $this->putJson("/api/itens/{$item->id}", $updatedData);
+        $response->assertStatus(200);
+        $this->assertDatabaseHas('itens', [
+            'id' => $item->id,
+            'name' => 'New Name'
+        ]);
+    }
+
 
 }
