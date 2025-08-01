@@ -1,0 +1,34 @@
+<?php
+
+namespace Tests\Unit;
+
+use PHPUnit\Framework\TestCase;
+use App\Models\Itens;
+use App\Http\Requests\StoreItens;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
+use App\Models\Departments;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class ItensUnitTest extends TestCase
+{
+    /** @test */
+    public function test_create_item_status_active(): void
+    {
+        $item = new Itens([
+            'name' => 'Caneta',
+            'description' => 'Feito para escrever',
+            'quantity' => 20,
+            'status' => 'active',
+            'department_id' => 1
+        ]);
+
+        $this->assertSame('Caneta', $item->name);
+        $this->assertSame('Feito para escrever', $item->description);
+        $this->assertSame(20, $item->quantity);
+        $this->assertSame('active', $item->status);
+        $this->assertSame(1, $item->department_id);
+    }
+
+    
+}
