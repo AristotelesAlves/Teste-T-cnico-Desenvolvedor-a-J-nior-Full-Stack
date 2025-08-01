@@ -61,5 +61,10 @@ class ItensUnitTest extends TestCase
         $item->quantity = -10;
         $this->assertTrue($item->quantity === 0);
     }
-   
+    /** @test */
+    public function test_create_item_with_description_empty_to_null(): void
+    {
+        $item = new Itens();
+        $this->assertTrue($item->description === null);
+    } 
 }
