@@ -74,5 +74,21 @@ class ItensFeatureTest extends TestCase
             ->assertJsonValidationErrors(['status']);
     }
 
+    public function test_create_item_negative_quantity(): void
+    {
+        $department = Departments::factory()->create();
+        $itemData = [
+            "name" => $this->faker->words(3, true),
+            "description" => $this->faker->paragraph,
+            "quantity" => -20,
+            "department_id" => $department->id
+        ];
+
+        $response = $this->postJson('/api/itens', $itemData);
+        $response->assertStatus(422)
+                 ->assertJsonValidationErrors(['quantity']);
+
+    }
+
 
 }
