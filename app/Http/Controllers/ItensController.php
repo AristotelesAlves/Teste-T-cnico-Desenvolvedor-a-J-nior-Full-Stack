@@ -33,6 +33,11 @@ class ItensController extends Controller
 
         return response()->json($query->paginate($perPage), Response::HTTP_OK);
     }
-
-
+        
+    public function store(StoreItens $request): JsonResponse
+    {
+        $data = $request->all();
+        $result = Itens::create($data);
+        return response()->json($result, Response::HTTP_OK);
+    }
 }
