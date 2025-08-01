@@ -107,5 +107,14 @@ class ItensFeatureTest extends TestCase
             ->assertJsonValidationErrors(['name']);
     }
 
+    public function test_list_items(): void
+    {
+        Itens::factory()->count(5)->create();
+
+        $response = $this->getJson('/api/itens');
+        $response->assertOk()
+            ->assertJsonCount(5, 'data');
+    }
+
 
 }
