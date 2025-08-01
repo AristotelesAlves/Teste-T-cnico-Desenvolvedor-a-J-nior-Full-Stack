@@ -5,15 +5,15 @@ namespace App\Http\Controllers;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Http\Request;
-use App\Models\Itens;
-use App\Http\Requests\StoreItens;
-use App\Http\Requests\UpdateItens;
+use App\Models\Items;
+use App\Http\Requests\StoreItems;
+use App\Http\Requests\UpdateItems;
 
-class ItensController extends Controller
+class ItemsController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        $query = Itens::query();
+        $query = Items::query();
 
         $filters = [
             'name' => fn($value) => $query->where('name', 'like', '%' . $value . '%'),
@@ -34,16 +34,16 @@ class ItensController extends Controller
         return response()->json($query->paginate($perPage), Response::HTTP_OK);
     }
         
-    public function store(StoreItens $request): JsonResponse
+    public function store(StoreItems $request): JsonResponse
     {
         $data = $request->all();
-        $result = Itens::create($data);
+        $result = Items::create($data);
         return response()->json($result, Response::HTTP_CREATED);
     }
 
     public function show(int $id): JsonResponse
     {
-        $item = Itens::find($id);
+        $item = Items::find($id);
 
         if(!$item){
             return response()->json(
@@ -59,9 +59,9 @@ class ItensController extends Controller
 
     }
 
-    public function update(UpdateItens $request, int $id): JsonResponse
+    public function update(UpdateItems $request, int $id): JsonResponse
     {
-        $item = Itens::find($id);
+        $item = Items::find($id);
 
         if(!$item)
         {
@@ -80,7 +80,7 @@ class ItensController extends Controller
 
     public function destroy(int $id): JsonResponse
     {
-        $item = Itens::find($id);
+        $item = Items::find($id);
 
         if(!$item)
         {

@@ -4,11 +4,11 @@ namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
-use App\Models\Itens;
+use App\Models\Items;
 use App\Models\Departments;
 use Tests\TestCase;
 
-class ItensFeatureTest extends TestCase
+class ItemsFeatureTest extends TestCase
 {
     use RefreshDatabase, WithFaker;
     
@@ -23,9 +23,9 @@ class ItensFeatureTest extends TestCase
             "department_id" => $department->id
         ];
 
-        $response = $this->postJson('/api/itens', $itemData);
+        $response = $this->postJson('/api/items', $itemData);
         $response->assertStatus(201);
-        $this->assertDatabaseHas('itens', $itemData);
+        $this->assertDatabaseHas('items', $itemData);
     }
 
     public function test_create_item_no_description(): void
@@ -38,9 +38,9 @@ class ItensFeatureTest extends TestCase
             "department_id" => $department->id
         ];
 
-        $response = $this->postJson('/api/itens', $itemData);
+        $response = $this->postJson('/api/items', $itemData);
         $response->assertStatus(201);
-        $this->assertDatabaseHas('itens', $itemData);
+        $this->assertDatabaseHas('items', $itemData);
     }
 
     public function test_create_unnamed_item(): void
@@ -52,7 +52,7 @@ class ItensFeatureTest extends TestCase
             "department_id" => $department->id
         ];
 
-        $response = $this->postJson('/api/itens', $itemData);
+        $response = $this->postJson('/api/items', $itemData);
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['name']);
     }
@@ -69,7 +69,7 @@ class ItensFeatureTest extends TestCase
             "department_id" => $department->id
         ];
 
-        $response = $this->postJson('/api/itens', $itemData);
+        $response = $this->postJson('/api/items', $itemData);
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['status']);
     }
@@ -84,7 +84,7 @@ class ItensFeatureTest extends TestCase
             "department_id" => $department->id
         ];
 
-        $response = $this->postJson('/api/itens', $itemData);
+        $response = $this->postJson('/api/items', $itemData);
         $response->assertStatus(422)
                  ->assertJsonValidationErrors(['quantity']);
 
@@ -93,7 +93,7 @@ class ItensFeatureTest extends TestCase
     public function test_create_item_duplicate(): void
     {
         $department = Departments::factory()->create();
-        Itens::factory()->create(["name" => "Caneta Azul", "department_id" => $department->id]);
+        Items::factory()->create(["name" => "Caneta Azul", "department_id" => $department->id]);
 
         $itemData = [
             "name" => "Caneta Azul",
@@ -102,35 +102,35 @@ class ItensFeatureTest extends TestCase
             "department_id" => $department->id
         ];
 
-        $response = $this->postJson('/api/itens', $itemData);
+        $response = $this->postJson('/api/items', $itemData);
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['name']);
     }
 
     public function test_list_items(): void
     {
-        Itens::factory()->count(5)->create();
+        Items::factory()->count(5)->create();
 
-        $response = $this->getJson('/api/itens');
+        $response = $this->getJson('/api/items');
         $response->assertOk()
             ->assertJsonCount(5, 'data');
     }
 
     public function test_list_items_with_pagination(): void
     {
-        Itens::factory()->count(20)->create();
+        Items::factory()->count(20)->create();
 
-        $response = $this->getJson('/api/itens?limit=5');
+        $response = $this->getJson('/api/items?limit=5');
         $response->assertOk()
             ->assertJsonCount(5, 'data');
     }
 
     public function test_list_items_filter_name_dev(): void
     {
-        Itens::factory()->create(["name" => "developer departmens"]);
-        Itens::factory()->create(["name" => "other item"]);
+        Items::factory()->create(["name" => "developer departmens"]);
+        Items::factory()->create(["name" => "other item"]);
 
-        $response = $this->getJson('/api/itens?name=dev');
+        $response = $this->getJson('/api/items?name=dev');
         $response->assertOk()->assertJsonCount(1, 'data')
                              ->assertJsonFragment([
                                  "name" => "developer departmens"
@@ -139,10 +139,10 @@ class ItensFeatureTest extends TestCase
 
     public function test_list_items_filter_by_status(): void
     {
-        Itens::factory()->create(["status" => "active"]);
-        Itens::factory()->create(["status" => "inactive"]);
+        Items::factory()->create(["status" => "active"]);
+        Items::factory()->create(["status" => "inactive"]);
 
-        $response = $this->getJson('/api/itens?status=inactive');
+        $response = $this->getJson('/api/items?status=inactive');
         $response->assertOk()
             ->assertJsonCount(1, 'data')
             ->assertJsonFragment([
@@ -154,10 +154,10 @@ class ItensFeatureTest extends TestCase
     {
         $departmentA = Departments::factory()->create();
         $departmentB = Departments::factory()->create();
-        Itens::factory()->count(3)->create(["department_id" => $departmentA->id]);
-        Itens::factory()->count(2)->create(["department_id" => $departmentB->id]);
+        Items::factory()->count(3)->create(["department_id" => $departmentA->id]);
+        Items::factory()->count(2)->create(["department_id" => $departmentB->id]);
 
-        $response = $this->getJson('/api/itens?department_id=' . $departmentA->id);
+        $response = $this->getJson('/api/items?department_id=' . $departmentA->id);
         $response->assertOk()
             ->assertJsonCount(3, 'data')
             ->assertJsonFragment([
@@ -168,9 +168,9 @@ class ItensFeatureTest extends TestCase
 
     public function test_show_a_single_item(): void
     {
-        $item = Itens::factory()->create();
+        $item = Items::factory()->create();
 
-        $response = $this->getJson('/api/itens/' . $item->id);
+        $response = $this->getJson('/api/items/' . $item->id);
         $response->assertOk()->assertJsonFragment([
                                 'name' => $item->name,
                                 'description' => $item->description,
@@ -180,18 +180,18 @@ class ItensFeatureTest extends TestCase
 
     public function test_it_returns_not_found_for_invalid_show_id(): void
     {
-        $response = $this->getJson('/api/itens/999');
+        $response = $this->getJson('/api/items/999');
         $response->assertStatus(404);
     }
     
     public function test_update_an_item(): void
     {
-        $item = Itens::factory()->create(['name' => 'Old Name']);
+        $item = Items::factory()->create(['name' => 'Old Name']);
         $updatedData = ['name' => 'New Name'];
 
-        $response = $this->putJson("/api/itens/{$item->id}", $updatedData);
+        $response = $this->putJson("/api/items/{$item->id}", $updatedData);
         $response->assertStatus(200);
-        $this->assertDatabaseHas('itens', [
+        $this->assertDatabaseHas('items', [
             'id' => $item->id,
             'name' => 'New Name'
         ]);
@@ -200,22 +200,22 @@ class ItensFeatureTest extends TestCase
     public function test_it_returns_not_found_for_invalid_update_id(): void
     {
         $updatedData = ['name' => 'New Name'];
-        $response = $this->putJson('/api/itens/999', $updatedData);
+        $response = $this->putJson('/api/items/999', $updatedData);
         $response->assertStatus(404);
     }
 
     public function test_delete_an_item(): void
     {
-        $item = Itens::factory()->create();
+        $item = Items::factory()->create();
 
-        $response = $this->deleteJson('/api/itens/' . $item->id);
+        $response = $this->deleteJson('/api/items/' . $item->id);
         $response->assertOk();
-        $this->assertSoftDeleted('itens', ['id' => $item->id]);
+        $this->assertSoftDeleted('items', ['id' => $item->id]);
     }
 
     public function test_it_returns_not_found_for_invalid_delete_id(): void
     {
-        $response = $this->deleteJson('/api/itens/999');
+        $response = $this->deleteJson('/api/items/999');
         $response->assertStatus(404);
     }
 }

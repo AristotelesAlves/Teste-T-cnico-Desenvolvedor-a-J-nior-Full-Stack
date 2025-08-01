@@ -3,19 +3,19 @@
 namespace Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use App\Models\Itens;
-use App\Http\Requests\StoreItens;
+use App\Models\Items;
+use App\Http\Requests\StoreItems;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use App\Models\Departments;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class ItensUnitTest extends TestCase
+class ItemsUnitTest extends TestCase
 {
     /** @test */
     public function test_create_item_status_active(): void
     {
-        $item = new Itens([
+        $item = new Items([
             'name' => 'Caneta',
             'description' => 'Feito para escrever',
             'quantity' => 20,
@@ -32,7 +32,7 @@ class ItensUnitTest extends TestCase
     /** @test */
     public function test_create_item_status_inactive(): void 
     {
-        $item = new Itens([
+        $item = new Items([
             'name' => 'Caneta',
             'description' => 'Feito para escrever',
             'quantity' => 20,
@@ -45,7 +45,7 @@ class ItensUnitTest extends TestCase
     /** @test */
     public function test_create_item_has_default_status(): void
     {
-        $item = new Itens([
+        $item = new Items([
             'name' => 'Caneta',
             'description' => 'Feito para escrever',
             'quantity' => 20,
@@ -57,21 +57,21 @@ class ItensUnitTest extends TestCase
     /** @test */
     public function test_create_item_sets_negative_quantity_to_zero(): void
     {
-        $item = new Itens();
+        $item = new Items();
         $item->quantity = -10;
         $this->assertTrue($item->quantity === 0);
     }
     /** @test */
     public function test_create_item_with_description_empty_to_null(): void
     {
-        $item = new Itens();
+        $item = new Items();
         $this->assertTrue($item->description === null);
     }
     
     /** @test */
     public function test_create_item_has_correct_fillable_attributes(): void
     {
-        $item = new Itens();
+        $item = new Items();
         $expectedFillable = ['name', 'description', 'status', 'quantity', 'department_id'];
 
         $this->assertEquals($expectedFillable, $item->getFillable());

@@ -9,7 +9,7 @@ use App\Models\Departments;
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Model>
  */
-class ItensFactory extends Factory
+class ItemsFactory extends Factory
 {
     /**
      * Define the model's default state.

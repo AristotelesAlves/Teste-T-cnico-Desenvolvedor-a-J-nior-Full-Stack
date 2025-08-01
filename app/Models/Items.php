@@ -10,11 +10,11 @@ use App\Models\Departments;
 
 
 
-class Itens extends Model
+class Items extends Model
 {
 
     /** 
-     * @use HasFactory<\Database\Factories\ItensFactory> 
+     * @use HasFactory<\Database\Factories\ItemsFactory> 
      */
     use HasFactory;
     use SoftDeletes;
@@ -32,11 +32,11 @@ class Itens extends Model
     ];
 
     /**
-     * @return BelongsTo<Departments, Itens>
+     * @return BelongsTo<Departments, Items>
      */
     public function department(): BelongsTo
     {
-        /** @var BelongsTo<Departments, Itens> $relation */
+        /** @var BelongsTo<Departments, Items> $relation */
         $relation = $this->belongsTo(Departments::class);
         return $relation;
     }
