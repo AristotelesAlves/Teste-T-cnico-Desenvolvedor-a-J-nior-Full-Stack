@@ -204,5 +204,14 @@ class ItensFeatureTest extends TestCase
         $response->assertStatus(404);
     }
 
+    public function test_delete_an_item(): void
+    {
+        $item = Itens::factory()->create();
+
+        $response = $this->deleteJson('/api/itens/' . $item->id);
+        $response->assertOk();
+        $this->assertSoftDeleted('itens', ['id' => $item->id]);
+    }
+
 
 }
