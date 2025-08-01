@@ -55,6 +55,11 @@ class ItensUnitTest extends TestCase
         $this->assertSame('active', $item->status);
     }
     /** @test */
-
-    
+    public function test_create_item_sets_negative_quantity_to_zero(): void
+    {
+        $item = new Itens();
+        $item->quantity = -10;
+        $this->assertTrue($item->quantity === 0);
+    }
+   
 }
