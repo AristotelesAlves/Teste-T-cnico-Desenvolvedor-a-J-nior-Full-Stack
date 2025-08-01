@@ -57,5 +57,22 @@ class ItensFeatureTest extends TestCase
             ->assertJsonValidationErrors(['name']);
     }
 
+    public function test_create_item_status_invalid(): void
+    {
+        $department = Departments::factory()->create();
+
+        $itemData = [
+            "name" => $this->faker->words(3, true),
+            "description" => $this->faker->paragraph,
+            "quantity" => $this->faker->numberBetween(0, 24),
+            "status" => "invalid_status",
+            "department_id" => $department->id
+        ];
+
+        $response = $this->postJson('/api/itens', $itemData);
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors(['status']);
+    }
+
 
 }
