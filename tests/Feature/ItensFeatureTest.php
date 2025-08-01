@@ -137,5 +137,18 @@ class ItensFeatureTest extends TestCase
                             ]);
     }
 
+    public function test_list_items_filter_by_status(): void
+    {
+        Itens::factory()->create(["status" => "active"]);
+        Itens::factory()->create(["status" => "inactive"]);
+
+        $response = $this->getJson('/api/itens?status=inactive');
+        $response->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonFragment([
+                "status" => "inactive"
+            ]);
+    }
+
 
 }
