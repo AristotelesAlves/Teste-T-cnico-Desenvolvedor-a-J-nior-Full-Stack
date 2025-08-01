@@ -4,8 +4,9 @@ namespace Tests\Unit;
 use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use App\Models\Departments;
+use App\Models\Items;
 
-class DepartmentControllerTest extends TestCase
+class DepartmentFeatureTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -57,5 +58,29 @@ class DepartmentControllerTest extends TestCase
         $response = $this->deleteJson("/api/departments/{$department->id}");
         $response->assertOK();
         $response->assertJson(["Message" => "Department deleted success"]);
+    }
+
+    public function test_it_delete_department_with_items_associated(): void
+    {
+        $department = Departments::factory()->create();
+        Items::factory()->create(["department_id" => $department->id]);
+        $response = $this->deleteJson("/api/departments/{$department->id}");
+        $response->assertStatus(409);
+        $response->assertJson(["Message" => "Not delete, department with item associated"]);
+    }
+
+    public function test_it_update_status_departements(): void 
+    {
+        $department = Departments::factory()->create();
+        $itemOne = Items::factory()->create(["department_id" => $department->id]);
+        $itemTwo = Items::factory()->create(["department_id" => $department->id]);
+        $itemThree = Items::factory()->create(["department_id" => $department->id]);
+        $response = $this->patchJson("/api/departments/{$department->id}/status", [
+            "status" => "inactive"
+        ]);
+        $response->assertOk()
+                 ->assertJson([
+                    "message" => "Departmens inactive and other associated items"
+                 ]);
     }
 }
