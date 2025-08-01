@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreItens extends FormRequest
+class UpdateItems extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,10 +22,11 @@ class StoreItens extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => "required|min:3|max:255|unique:itens,name",
+            "name" => "min:3|max:255|unique:items,name",
             "description" => "nullable|min:3|max:255",  
-            "quantity" => "required|integer|min:0", 
-            "department_id" => "required|integer|exists:departments,id", 
+            "quantity" => "integer|min:0", 
+            "status" => "in:active,inactive",
+            "department_id" => "integer|exists:departments,id", 
         ];
     }
 }
