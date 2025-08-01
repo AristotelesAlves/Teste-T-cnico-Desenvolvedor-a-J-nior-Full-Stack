@@ -125,5 +125,17 @@ class ItensFeatureTest extends TestCase
             ->assertJsonCount(5, 'data');
     }
 
+    public function test_list_items_filter_name_dev(): void
+    {
+        Itens::factory()->create(["name" => "developer departmens"]);
+        Itens::factory()->create(["name" => "other item"]);
+
+        $response = $this->getJson('/api/itens?name=dev');
+        $response->assertOk()->assertJsonCount(1, 'data')
+                             ->assertJsonFragment([
+                                 "name" => "developer departmens"
+                            ]);
+    }
+
 
 }
