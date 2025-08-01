@@ -43,5 +43,19 @@ class ItensFeatureTest extends TestCase
         $this->assertDatabaseHas('itens', $itemData);
     }
 
+    public function test_create_unnamed_item(): void
+    {
+        $department = Departments::factory()->create();
+
+        $itemData = [
+            'quantity' => $this->faker->numberBetween(0, 24),
+            "department_id" => $department->id
+        ];
+
+        $response = $this->postJson('/api/itens', $itemData);
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors(['name']);
+    }
+
 
 }
