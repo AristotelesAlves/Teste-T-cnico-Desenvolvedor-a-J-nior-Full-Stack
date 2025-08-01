@@ -90,5 +90,22 @@ class ItensFeatureTest extends TestCase
 
     }
 
+    public function test_create_item_duplicate(): void
+    {
+        $department = Departments::factory()->create();
+        Itens::factory()->create(["name" => "Caneta Azul", "department_id" => $department->id]);
+
+        $itemData = [
+            "name" => "Caneta Azul",
+            "description" => $this->faker->paragraph,
+            'quantity' => $this->faker->numberBetween(0, 24),
+            "department_id" => $department->id
+        ];
+
+        $response = $this->postJson('/api/itens', $itemData);
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors(['name']);
+    }
+
 
 }
