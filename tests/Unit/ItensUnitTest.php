@@ -66,5 +66,15 @@ class ItensUnitTest extends TestCase
     {
         $item = new Itens();
         $this->assertTrue($item->description === null);
-    } 
+    }
+    
+    /** @test */
+    public function test_create_item_has_correct_fillable_attributes(): void
+    {
+        $item = new Itens();
+        $expectedFillable = ['name', 'description', 'status', 'quantity', 'department_id'];
+
+        $this->assertEquals($expectedFillable, $item->getFillable());
+    }
+    
 }
