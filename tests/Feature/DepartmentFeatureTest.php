@@ -68,4 +68,19 @@ class DepartmentFeatureTest extends TestCase
         $response->assertStatus(409);
         $response->assertJson(["Message" => "Not delete, department with item associated"]);
     }
+
+    public function test_it_update_status_departements(): void 
+    {
+        $department = Departments::factory()->create();
+        $itemOne = Items::factory()->create(["department_id" => $department->id]);
+        $itemTwo = Items::factory()->create(["department_id" => $department->id]);
+        $itemThree = Items::factory()->create(["department_id" => $department->id]);
+        $response = $this->patchJson("/api/departments/{$department->id}/status", [
+            "status" => "inactive"
+        ]);
+        $response->assertOk()
+                 ->assertJson([
+                    "message" => "Departmens inactive and other associated items"
+                 ]);
+    }
 }
