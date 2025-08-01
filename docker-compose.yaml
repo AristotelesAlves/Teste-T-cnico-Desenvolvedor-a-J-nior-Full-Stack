@@ -2,6 +2,8 @@ version: '3'
 services:
 
   db:
+    healthcheck: 
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
     image: mysql:5.7.22
     container_name: db
     restart: unless-stopped
@@ -25,8 +27,7 @@ services:
       dockerfile: .docker/project/Dockerfile
     container_name: app
     restart: always
-    depends_on:
-      - db
+    depends_on: { db: { condition: service_healthy } }
     environment:
       APP_KEY: ${APP_KEY}
     volumes:
