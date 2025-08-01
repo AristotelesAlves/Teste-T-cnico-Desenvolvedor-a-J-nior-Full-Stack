@@ -58,4 +58,25 @@ class ItensController extends Controller
         return response()->json($item, Response::HTTP_OK);
 
     }
+
+    public function update(UpdateItens $request, int $id): JsonResponse
+    {
+        $item = Itens::find($id);
+
+        if(!$item)
+        {
+            return response()->json([
+                "Error" => "Item update",
+                "Message" => "Item not found"
+            ], Response::HTTP_NOT_FOUND);
+        }
+
+        $data = $request->all();
+        $item->update($data);
+        return response()->json([
+            "Message" => "item updated success"
+        ], Response::HTTP_OK);
+    }
+
+    
 }
