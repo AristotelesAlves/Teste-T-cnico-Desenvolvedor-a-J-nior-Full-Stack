@@ -22,7 +22,7 @@ class StoreDepartments extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => "required|min:3|max:50|unique:departments,name",
+            "name" => "required|min:2|max:50|unique:departments,name",
             "status" => "in:active,inactive"
         ];
     }
