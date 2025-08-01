@@ -29,6 +29,20 @@ class ItensUnitTest extends TestCase
         $this->assertSame('active', $item->status);
         $this->assertSame(1, $item->department_id);
     }
+    /** @test */
+    public function test_create_item_status_inactive(): void 
+    {
+        $item = new Itens([
+            'name' => 'Caneta',
+            'description' => 'Feito para escrever',
+            'quantity' => 20,
+            'status' => 'inactive',
+            'department_id' => 1
+        ]);
 
+        $this->assertSame('inactive', $item->status);
+    }
+    /** @test */
+   
     
 }
