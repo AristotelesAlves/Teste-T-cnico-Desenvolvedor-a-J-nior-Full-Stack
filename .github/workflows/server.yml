@@ -1,0 +1,27 @@
+name: Testings laravel
+
+on:
+  push:
+    branches:
+      - production
+      - developer
+  pull_request:
+    branches:
+      - production
+      - developer
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout
+
+      - name: Copy .env.example Docker
+        run: cp .env.example .env
+    
+      - name: Copy .env.example Server
+        working-directory: ./Server
+        run: cp .env.example .env
+
+      - name: Run Dockers
+        run: make init
