@@ -8,13 +8,13 @@ up:
 	echo "------------------------------------------" 
 
 test:
-	docker exec -T $$(docker compose ps -q app) php artisan test
+	docker compose exec -T app php artisan test
 	echo "------------------------------------------" && \
 	echo "🧪 - Testing running successfully" && \
 	echo "------------------------------------------"
 
 xbug:
-	docker exec -T $$(docker compose ps -q app) php -d xdebug.mode=coverage ./vendor/bin/phpunit --coverage-Text
+	docker compose exec -T app php -d xdebug.mode=coverage ./vendor/bin/phpunit --coverage-Text
 
 down:
 	docker compose down
@@ -24,36 +24,36 @@ down:
 
 
 php-bash:
-	docker exec -T $$(docker compose ps -q app) /bin/bash
+	docker compose exec -T app /bin/bash
 	echo "------------------------------------------" && \
 	echo "📡 - Opening Bash in the app container"  && \
 	echo "------------------------------------------" 
 
 
 phpstan:
-	docker exec -T $$(docker compose ps -q app) ./vendor/bin/phpstan analyse --memory-limit=512M
+	docker compose exec -T app ./vendor/bin/phpstan analyse --memory-limit=512M
 	echo "------------------------------------------" && \
 	echo "🔬 - Phpstan verify successfully" && \
 	echo "------------------------------------------" 
 
 migrate:
-	docker exec -T $$(docker compose ps -q app) php artisan migrate
+	docker compose exec -T app php artisan migrate
 	echo "------------------------------------------" && \
 	echo "🏗️ - Running migrations" && \
 	echo "------------------------------------------" 
 
 migrate-status:
-	docker exec -T $$(docker compose ps -q app) php artisan migrate:status
+	docker compose exec -T app php artisan migrate:status
 	echo "------------------------------------------" && \
 	echo "🔎 - Migration status displayed" && \
 	echo "------------------------------------------"
 
 clear-cache:
-	docker exec -T $$(docker compose ps -q app) php artisan config:clear
-	docker exec -T $$(docker compose ps -q app) php artisan route:clear
-	docker exec -T $$(docker compose ps -q app) php artisan view:clear
-	docker exec -T $$(docker compose ps -q app) php artisan cache:clear
-	docker exec -T $$(docker compose ps -q app) composer dump-autoload
+	docker compose exec -T app php artisan config:clear
+	docker compose exec -T app php artisan route:clear
+	docker compose exec -T app php artisan view:clear
+	docker compose exec -T app php artisan cache:clear
+	docker compose exec -T app composer dump-autoload
 	echo "------------------------------------------" && \
 	echo "🧽 - Cache cleared successfully!"  && \
 	echo "------------------------------------------" 
@@ -61,13 +61,13 @@ clear-cache:
 
 init:
 	docker compose up -d --build && \
-	docker exec -T $$(docker compose ps -q app) chown -R www-data:www-data storage && \
-	docker exec -T $$(docker compose ps -q app) php artisan key:generate && \
-	docker exec -T $$(docker compose ps -q app) php artisan migrate && \
-	docker exec -T $$(docker compose ps -q app) php artisan config:clear && \
-	docker exec -T $$(docker compose ps -q app) php artisan route:clear && \
-	docker exec -T $$(docker compose ps -q app) php artisan view:clear && \
-	docker exec -T $$(docker compose ps -q app) php artisan cache:clear && \
+	docker compose exec -T app chown -R www-data:www-data storage && \
+	docker compose exec -T app php artisan key:generate && \
+	docker compose exec -T app php artisan migrate && \
+	docker compose exec -T app php artisan config:clear && \
+	docker compose exec -T app php artisan route:clear && \
+	docker compose exec -T app php artisan view:clear && \
+	docker compose exec -T app php artisan cache:clear && \
 	echo "------------------------------------------" && \
 	echo "🚀 - Container db Running" && \
 	echo "🚀 - Container nginx Running" && \
