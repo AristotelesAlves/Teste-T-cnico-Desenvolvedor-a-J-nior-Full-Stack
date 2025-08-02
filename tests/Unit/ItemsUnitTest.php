@@ -8,7 +8,6 @@ use App\Http\Requests\StoreItems;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use App\Models\Departments;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ItemsUnitTest extends TestCase
 {
@@ -42,6 +41,7 @@ class ItemsUnitTest extends TestCase
 
         $this->assertSame('inactive', $item->status);
     }
+    
     /** @test */
     public function test_create_item_has_default_status(): void
     {
