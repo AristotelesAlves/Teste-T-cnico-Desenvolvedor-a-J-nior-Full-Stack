@@ -22,15 +22,13 @@ services:
 
   app:
     build:
-      context: .
+      context: ./Server
       dockerfile: .docker/project/Dockerfile
     container_name: app
     restart: always
     depends_on: { db: { condition: service_healthy } }
-    environment:
-      APP_KEY: ${APP_KEY}
     volumes:
-      - ./:/app
+      - ./Server:/app
     networks:
       - app-network
       
@@ -39,7 +37,7 @@ services:
     container_name: phpmyadmin
     restart: unless-stopped
     ports:
-      - "8081:80"
+      - ${EXPORT_PORT_PHPMYADMIN}:80
     environment:
       PMA_HOST: db
       PMA_PORT: 3306
@@ -60,8 +58,8 @@ services:
     depends_on:
       - app
     ports:
-      - "8080:80"
-      - "443:443"
+      - ${EXPORT_PORT_API}:80
+      - ${EXPORT_PORT_WEB}:443
     volumes:
       - ./:/var/www
     networks:
