@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "name": "colecctions",
+  "name": "collections",
   "type": "collection",
   "ignore": [
     "node_modules",

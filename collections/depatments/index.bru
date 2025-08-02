@@ -1,0 +1,21 @@
+meta {
+  name: index
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:8080/api/departments?limit&page
+  body: none
+  auth: inherit
+}
+
+params:query {
+  limit: 
+  page: 
+  ~name: Caneta
+}
+
+settings {
+  encodeUrl: true
+}

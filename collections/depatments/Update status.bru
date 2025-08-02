@@ -1,21 +1,19 @@
 meta {
-  name: update
+  name: Update status
   type: http
-  seq: 4
+  seq: 6
 }
 
 patch {
-  url: {{BASE_URL}}/departments/1
+  url: http://localhost:8080/api/departments/1/status
   body: json
   auth: inherit
 }
 
 body:json {
   {
-      "name":"Departamento de teste 08"
+    "status":"active"
   }
-  
-  
 }
 
 settings {

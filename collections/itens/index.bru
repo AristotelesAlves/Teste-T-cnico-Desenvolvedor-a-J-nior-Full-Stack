@@ -1,0 +1,25 @@
+meta {
+  name: index
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:8080/api/items
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~department_id: 1
+  ~limit: 2
+  ~name: 
+  ~status: 
+  ~description: 
+  ~orderBy: desc
+  ~page: 2
+}
+
+settings {
+  encodeUrl: true
+}
