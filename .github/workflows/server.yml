@@ -10,7 +10,7 @@ on:
       - production
       - developer
 jobs:
-  build:
+  build-docker:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
