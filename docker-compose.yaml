@@ -31,7 +31,19 @@ services:
       - ./Server:/app
     networks:
       - app-network
-      
+    
+  web:
+    build:
+      context: ./Web
+      dockerfile: .docker/Dockerfile
+    container_name: web
+    depends_on: 
+      - app
+    volumes:
+      - web_dist:/app/dist
+    networks:
+      - app-network
+
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
     container_name: phpmyadmin
@@ -62,6 +74,7 @@ services:
       - ${EXPORT_PORT_WEB}:443
     volumes:
       - ./:/var/www
+      - web_dist:/web/dist 
     networks:
       - app-network
 
@@ -71,4 +84,6 @@ networks:
 
 volumes:
   dbdata:
+    driver: local
+  web_dist:  
     driver: local
