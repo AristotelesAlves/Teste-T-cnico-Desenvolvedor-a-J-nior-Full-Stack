@@ -1,5 +1,5 @@
 <template>
     <div>
-        Departments
+        Departamentos
     </div>
 </template>
