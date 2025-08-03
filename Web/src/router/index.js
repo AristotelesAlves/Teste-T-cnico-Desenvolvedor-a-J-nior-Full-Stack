@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import DepartementsView from '../views/DepartementsView.vue'
+import DepartementsView from '../views/DepartmentsView.vue'
 import ItemsView from '../views/ItemsView.vue'
 
 

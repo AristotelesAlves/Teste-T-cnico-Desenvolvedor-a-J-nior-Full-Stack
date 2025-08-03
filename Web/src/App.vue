@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <header>
+  <header class="w-full bg-red-400  ">
     <RouterLink>Items</RouterLink>
     <RouterLink>Departamentos</RouterLink>
   </header>
