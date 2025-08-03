@@ -76,7 +76,7 @@ init:
 	echo "🏗️ - Migration running success" && \
 	echo "------------------------------------------" && \
 	echo "🔩 - API: http://localhost:$(EXPORT_PORT_API)/api"  && \
-	echo "🌐 - Front-End: https://localhost:$(EXPORT_PORT_WEB)"  && \
+	echo "🌐 - Front-End: http://localhost:$(EXPORT_PORT_WEB)"  && \
 	echo "📊 - PhpMyAdmin: http://localhost:$(EXPORT_PORT_PHPMYADMIN)" && \
 	echo "------------------------------------------" 
 
