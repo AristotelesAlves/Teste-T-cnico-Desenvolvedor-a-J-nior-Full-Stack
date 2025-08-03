@@ -22,4 +22,36 @@ Server/.nova
 Server/.zed
 Server/.fleet
 
+# Logs
+Web/logs
+*.log
+Web/npm-debug.log*
+Web/yarn-debug.log*
+Web/yarn-error.log*
+Web/pnpm-debug.log*
+Web/lerna-debug.log*
+
+Web/node_modules
+Web/.DS_Store
+Web/dist
+Web/dist-ssr
+Web/coverage
+*.local
+
+/cypress/videos/
+WebWeb/cypress/screenshots/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+*.tsbuildinfo
+
+
 .env
