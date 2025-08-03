@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const baseUrl = 'http://app:80'
+const baseUrl = 'http://localhost:8080/api'
 
 export const BaseApi = {
   async get(endpoint) {
