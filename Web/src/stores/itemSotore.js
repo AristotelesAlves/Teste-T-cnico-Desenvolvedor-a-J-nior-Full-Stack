@@ -125,6 +125,27 @@ export const useItemStore = defineStore('items', {
       }
     },
 
+    async createItem(data) {
+      const response = await ItemService.create(data)
+      const newItem = response.Result || response.data
+      this.items.set(newItem.id, newItem)
+
+      if (this.loadedPages.has(this.totalPages)) {
+        this.loadedPages.delete(this.totalPages)
+      }
+      this.totalItems++
+    },
+
+    async updateItem(id, data) {
+      const response = await ItemService.update(id, data)
+      const updatedItem = response.data
+
+      if (this.items.has(id)) {
+        this.items.set(id, updatedItem)
+      }
+      return updatedItem
+    },
+
 
   },
 })
