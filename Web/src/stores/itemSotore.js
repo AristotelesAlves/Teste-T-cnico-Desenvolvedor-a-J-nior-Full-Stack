@@ -163,6 +163,18 @@ export const useItemStore = defineStore('items', {
       }
     },
 
+    // Limpar estado de busca
+    clearSearchResults() {
+      this.searchResults = []
+      this.error = null
+    },
 
+    // Limpar cache quando necessário
+    clearCache() {
+      this.items.clear()
+      this.itemIdsByPage.clear()
+      this.loadedPages.clear()
+      this.searchResults = []
+    },
   },
 })
