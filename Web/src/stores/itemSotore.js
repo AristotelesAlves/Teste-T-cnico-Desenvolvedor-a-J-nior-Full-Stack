@@ -106,6 +106,25 @@ export const useItemStore = defineStore('items', {
       }
     },
 
+    async fetchItemById(id) {
+      if (this.items.has(id)) {
+        this.currentItem = this.items.get(id)
+        return
+      }
+      this.loading = true
+      try {
+        const response = await ItemService.getById(id)
+        const item = response.data
+        this.items.set(item.id, item)
+        this.currentItem = item
+      } catch (error) {
+        this.error = 'Erro ao buscar item.'
+        console.error(error)
+      } finally {
+        this.loading = false
+      }
+    },
+
 
   },
 })
