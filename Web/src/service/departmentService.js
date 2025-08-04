@@ -19,7 +19,6 @@ export const DepartmentService = {
         })
         .filter(Boolean)
         .join('&')
-
       const departments = await BaseApi.get(`departments?${query}`)
       return departments
     } catch (error) {
