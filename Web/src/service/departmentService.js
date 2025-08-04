@@ -3,12 +3,12 @@ import { BaseApi } from './baseApi'
 export const DepartmentService = {
   async getAll(filters = { page: 1 }) {
     try {
-      const filterParams = {
-        name: 'name',
-        status: 'status',
-        orderBy: 'orderBy',
-        page: 'orderBy',
-      }
+        const filterParams = {
+            name: 'name',
+            status: 'status',
+            orderBy: 'orderBy',
+            page: 'page', 
+        }
 
       const query = Object.keys(filters)
         .map((key) => {
