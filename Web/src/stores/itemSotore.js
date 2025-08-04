@@ -39,6 +39,73 @@ export const useItemStore = defineStore('items', {
   },
 
   actions: {
+    async fetchItems(filters = {}) {
+      this.loading = true
+      this.error = null
+      const { page = 1, name, status } = filters
+      const hasFilters = !!name || !!status
+
+      if (hasFilters) {
+        try {
+          console.log('fetching items with filters')
+          const response = await ItemService.getAll(filters)
+          this.searchResults = response.data
+          this.currentPage = response.current_page
+          this.totalPages = response.last_page
+          this.totalItems = response.total
+        } catch (error) {
+          this.error = 'Erro ao buscar items filtrados.'
+          console.error(error)
+          this.searchResults = []
+        } finally {
+          this.loading = false
+        }
+        return
+      }
+
+      this.searchResults = []
+
+      if (this.loadedPages.has(page)) {
+        console.log('Using cache for page:', page)
+        this.currentPage = page
+        this.totalPages = this.cachedTotalPages
+        this.totalItems = this.cachedTotalItems
+        this.loading = false
+        return
+      }
+
+      // Fazer a requisição para carregar a página
+      try {
+        console.log('fetching items for page:', page)
+        const response = await ItemService.getAll({ page })
+        const itemsFromApi = response.data
+        const itemIds = []
+
+        itemsFromApi.forEach(item => {
+          this.items.set(item.id, item)
+          itemIds.push(item.id)
+        })
+
+        this.itemIdsByPage.set(page, itemIds)
+        this.loadedPages.add(page)
+
+        this.currentPage = response.current_page
+        this.totalPages = response.last_page
+        this.totalItems = response.total
+        
+        // Atualizar cache
+        this.cachedTotalPages = response.last_page
+        this.cachedTotalItems = response.total
+        
+        console.log('Cached totalPages:', this.cachedTotalPages, 'totalItems:', this.cachedTotalItems)
+      } catch (error) {
+        this.error = 'Erro ao buscar items.'
+        console.error(error)
+      } finally {
+        this.loading = false
+      }
+    },
+
 
   },
 })
