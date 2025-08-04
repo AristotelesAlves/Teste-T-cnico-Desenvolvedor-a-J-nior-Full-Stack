@@ -146,6 +146,23 @@ export const useItemStore = defineStore('items', {
       return updatedItem
     },
 
+    async deleteItem(id) {
+      await ItemService.delete(id)
+      if (this.items.has(id)) {
+        this.items.delete(id)
+        this.totalItems--
+
+        for (const [page, ids] of this.itemIdsByPage.entries()) {
+          const index = ids.indexOf(id)
+          if (index > -1) {
+            ids.splice(index, 1)
+            this.itemIdsByPage.set(page, ids)
+            break
+          }
+        }
+      }
+    },
+
 
   },
 })
