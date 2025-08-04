@@ -3,12 +3,12 @@ import { BaseApi } from './baseApi'
 export const DepartmentService = {
   async getAll(filters = { page: 1 }) {
     try {
-      const filterParams = {
-        name: 'name',
-        status: 'status',
-        orderBy: 'orderBy',
-        page: 'orderBy',
-      }
+        const filterParams = {
+            name: 'name',
+            status: 'status',
+            orderBy: 'orderBy',
+            page: 'page', 
+        }
 
       const query = Object.keys(filters)
         .map((key) => {
@@ -20,7 +20,7 @@ export const DepartmentService = {
         .filter(Boolean)
         .join('&')
 
-      const departments = await BaseApi.get(`/departments?${query}`)
+      const departments = await BaseApi.get(`departments?${query}`)
       return departments
     } catch (error) {
       console.error('Erro ao buscar departamentos:', error)
@@ -50,7 +50,7 @@ export const DepartmentService = {
 
   async update(id, data) {
     try {
-      const updatedDepartment = await BaseApi.update(`/departments/${id}`, data)
+      const updatedDepartment = await BaseApi.update(`departments/${id}`, data)
       return updatedDepartment
     } catch (error) {
       console.error(`Erro ao atualizar o departamento com ID ${id}:`, error)
@@ -60,7 +60,7 @@ export const DepartmentService = {
 
   async delete(id) {
     try {
-      const response = await BaseApi.delete(`/departments/${id}`)
+      const response = await BaseApi.delete(`departments/${id}`)
       return response
     } catch (error) {
       console.error(`Erro ao excluir o departamento com ID ${id}:`, error)
