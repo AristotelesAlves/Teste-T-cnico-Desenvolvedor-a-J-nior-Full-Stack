@@ -1,4 +1,7 @@
-start:
+include .env
+export
+
+up:
 	docker compose up -d --build && \
 	echo "------------------------------------------" && \
 	echo "🛳️ - Starting Docker containers" && \
@@ -10,7 +13,10 @@ test:
 	echo "🧪 - Testing running successfully" && \
 	echo "------------------------------------------"
 
-stop:
+xbug:
+	docker exec -it $$(docker compose ps -q app) php -d xdebug.mode=coverage ./vendor/bin/phpunit --coverage-text
+
+down:
 	docker compose down
 	echo "------------------------------------------" && \
 	echo "🚦 - Stopping Docker containers"  && \
@@ -69,8 +75,9 @@ init:
 	echo "🚀 - Container app Running"&& \
 	echo "🏗️ - Migration running success" && \
 	echo "------------------------------------------" && \
-	echo "🔩 - API: http://localhost:8080/api"  && \
-	echo "🌐 - Front-End: stop"  && \
+	echo "🔩 - API: http://localhost:$(EXPORT_PORT_API)/api"  && \
+	echo "🌐 - Front-End: http://localhost:$(EXPORT_PORT_WEB)"  && \
+	echo "📊 - PhpMyAdmin: http://localhost:$(EXPORT_PORT_PHPMYADMIN)" && \
 	echo "------------------------------------------" 
 
 
@@ -79,6 +86,5 @@ reset:
 	docker images -q | xargs -r docker rmi -f && \
 	docker volume prune -f && \
 	echo "------------------------------------------" && \
-	echo "🚨- Project reset successfully!"  && \
+	echo "🚨 - Project reset successfully!"  && \
 	echo "------------------------------------------" 
-

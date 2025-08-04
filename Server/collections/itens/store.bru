@@ -1,0 +1,23 @@
+meta {
+  name: store
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/api/items
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Notebook Lenovo - DHCgr4332",
+    "quantity": 2,
+    "department_id": 2
+  }
+}
+
+settings {
+  encodeUrl: true
+}

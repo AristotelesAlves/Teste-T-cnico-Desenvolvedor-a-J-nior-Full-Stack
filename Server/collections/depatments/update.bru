@@ -1,0 +1,23 @@
+meta {
+  name: update
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8080/api/departments/1
+  body: none
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Caneta 035",
+    "quantity": 234,
+    "department_id": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+}

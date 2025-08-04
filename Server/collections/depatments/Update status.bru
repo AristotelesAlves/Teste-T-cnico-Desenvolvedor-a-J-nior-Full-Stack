@@ -1,0 +1,21 @@
+meta {
+  name: Update status
+  type: http
+  seq: 6
+}
+
+patch {
+  url: http://localhost:8080/api/departments/1/status
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "status":"active"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
