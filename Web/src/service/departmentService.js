@@ -19,8 +19,7 @@ export const DepartmentService = {
         })
         .filter(Boolean)
         .join('&')
-
-      const departments = await BaseApi.get(`/departments?${query}`)
+      const departments = await BaseApi.get(`departments?${query}`)
       return departments
     } catch (error) {
       console.error('Erro ao buscar departamentos:', error)
@@ -30,7 +29,8 @@ export const DepartmentService = {
 
   async getById(id) {
     try {
-      const department = await BaseApi.get(`/departments/${id}`)
+      const department = await BaseApi.get(`departments/${id}`)
+      console.log('Departamento get', department)
       return department
     } catch (error) {
       console.error(`Erro ao buscar o departamento com ID ${id}:`, error)
@@ -50,7 +50,7 @@ export const DepartmentService = {
 
   async update(id, data) {
     try {
-      const updatedDepartment = await BaseApi.update(`/departments/${id}`, data)
+      const updatedDepartment = await BaseApi.update(`departments/${id}`, data)
       return updatedDepartment
     } catch (error) {
       console.error(`Erro ao atualizar o departamento com ID ${id}:`, error)
@@ -60,7 +60,7 @@ export const DepartmentService = {
 
   async delete(id) {
     try {
-      const response = await BaseApi.delete(`/departments/${id}`)
+      const response = await BaseApi.delete(`departments/${id}`)
       return response
     } catch (error) {
       console.error(`Erro ao excluir o departamento com ID ${id}:`, error)
