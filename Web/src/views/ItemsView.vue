@@ -129,6 +129,83 @@ function handleSearch(event) {
   });
 }
 
+function changePage(page) {
+  const newQuery = { ...route.query };
+  newQuery.page = page;
+  router.push({
+    path: route.path, 
+    query: newQuery
+  })
+}
+
+const showModal = ref({
+    show: false,
+    type: null,
+    id: null
+})
+
+const currentPage = ref(1)
+const selectedStatus = ref('todos')
+const statusOptions = [
+    { value: 'Todos', label: 'Todos' },
+    { value: 'Active', label: 'Ativo' },
+    { value: 'Inactive', label: 'Inativo' }
+]
+
+const items = computed(() => itemStore.getCurrentItems)
+
+watch(() => route.query, async (newQuery) => {
+    const newFilters = {
+        page: Number(newQuery.page ?? 1),
+        ...(newQuery.search ? { name: newQuery.search } : {}),
+        ...(newQuery.status ? { status: newQuery.status } : {})
+    }
+    await itemStore.fetchItems(newFilters);
+    currentPage.value = newFilters.page;
+}, { immediate: true, deep: true });
+
+onMounted(() => {
+    if (!route.query.search && !route.query.status && !route.query.page) {
+        itemStore.fetchItems({ page: 1 });
+    }
+});
+
+watch(() => route.query.search, (newSearch) => {
+    searchText.value = newSearch || '';
+}, { immediate: true });
+
+watch(() => route.query.status, (newStatus) => {
+    if (newStatus) {
+        selectedStatus.value = newStatus === 'active' ? 'Active' : 'Inactive';
+    } else {
+        selectedStatus.value = 'Todos';
+    }
+}, { immediate: true });
+
+watch(selectedStatus, (newStatus) => {
+    const newQuery = { ...route.query };
+    if (newStatus === 'Todos') {
+        delete newQuery.status;
+    } else {
+        newQuery.status = newStatus === 'Active' ? 'active' : 'inactive';
+    }
+    newQuery.page = 1;
+    router.push({
+        path: route.path,
+        query: newQuery
+    });
+});
+
+function formatDate(dateStr) {
+    const date = new Date(dateStr)
+    return date.toLocaleDateString('pt-BR')
+}
+
+function openModalItem(type, id = null) {
+    showModal.value.show = true
+    showModal.value.type = type
+    showModal.value.id = id
+}
 
 function handleAction(action) {
     console.log('Action:', action)
@@ -149,6 +226,61 @@ function handleAction(action) {
         default:
             console.log('Ação não implementada:', action.name)
     }
+}
+
+async function handleUpdateStatus(id) {
+    try {
+        const item = itemStore.items.get(id) || 
+                    itemStore.searchResults.find(i => i.id === id)
+        
+        if (!item) {
+            console.error('Item não encontrado:', id)
+            alert('Item não encontrado')
+            return
+        }
+        
+        const newStatus = item.status === 'active' ? 'inactive' : 'active'
+        const statusText = newStatus === 'active' ? 'ativado' : 'desativado'
+        
+        await itemStore.updateItem(id, { status: newStatus })
+        
+        item.status = newStatus
+        
+        console.log(`Status do item ${id} atualizado para: ${newStatus}`)
+        console.log(`Item ${item.name} foi ${statusText} com sucesso!`)
+        
+    } catch (error) {
+        console.error('Erro ao atualizar status:', error)
+        alert('Erro ao atualizar status do item')
+    }
+}
+
+async function handleDelete(id) {
+    if (confirm('Tem certeza que deseja excluir este item?')) {
+        try {
+            await itemStore.deleteItem(id)
+            console.log('Item excluído:', id)
+            console.log('Item excluído com sucesso!')
+            
+        } catch (error) {
+            console.error('Erro ao excluir item:', error)
+            alert('Erro ao excluir item')
+        }
+    }
+}
+
+async function closeItem() {
+  showModal.value.show = false
+  showModal.value.type = null
+  showModal.value.id = null
+
+  // Atualizar a lista com os filtros atuais do route.query para garantir que a tabela atualize
+  const filters = {
+    page: Number(route.query.page ?? 1),
+    ...(route.query.search ? { name: route.query.search } : {}),
+    ...(route.query.status ? { status: route.query.status } : {})
+  }
+  await itemStore.fetchItems(filters)
 }
 
 </script>
