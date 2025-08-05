@@ -206,7 +206,6 @@ function openModalDepartment(type, id = null) {
 }
 
 function handleAction(action) {
-    console.log('Action:', action)
     
     switch (action.name) {
         case 'view':
@@ -222,13 +221,12 @@ function handleAction(action) {
             handleDelete(action.id)
             break
         default:
-            console.log('Ação não implementada:', action.name)
     }
 }
 
 async function handleUpdateStatus(id) {
     try {
-        // Encontrar o departamento
+
         const department = departmentStore.departments.get(id) || 
                          departmentStore.searchResults.find(d => d.id === id)
         
@@ -238,20 +236,15 @@ async function handleUpdateStatus(id) {
             return
         }
         
-        // Determinar o novo status
         const newStatus = department.status === 'active' ? 'inactive' : 'active'
         const statusText = newStatus === 'active' ? 'ativado' : 'desativado'
-        
-        // Atualizar no store
+
         await departmentStore.updateDepartmentStatus(id, newStatus)
         
-        // Atualizar na interface
         department.status = newStatus
         
         console.log(`Status do departamento ${id} atualizado para: ${newStatus}`)
         
-        // Feedback visual (opcional)
-        // Você pode adicionar um toast ou notificação aqui
         console.log(`Departamento ${department.name} foi ${statusText} com sucesso!`)
         
     } catch (error) {
@@ -264,11 +257,6 @@ async function handleDelete(id) {
     if (confirm('Tem certeza que deseja excluir este departamento?')) {
         try {
             await departmentStore.deleteDepartment(id)
-            console.log('Departamento excluído:', id)
-            
-            // Feedback visual (opcional)
-            console.log('Departamento excluído com sucesso!')
-            
         } catch (error) {
             console.error('Erro ao excluir departamento:', error)
             alert('Erro ao excluir departamento')
