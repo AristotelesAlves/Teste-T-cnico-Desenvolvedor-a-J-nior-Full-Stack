@@ -48,6 +48,10 @@ migrate-status:
 	echo "🔎 - Migration status displayed" && \
 	echo "------------------------------------------"
 
+seed:
+	docker exec -it $$(docker compose ps -q app) php artisan db:seed
+
+
 clear-cache:
 	docker exec -it $$(docker compose ps -q app) php artisan config:clear
 	docker exec -it $$(docker compose ps -q app) php artisan route:clear
@@ -68,6 +72,7 @@ init:
 	docker exec -it $$(docker compose ps -q app) php artisan route:clear && \
 	docker exec -it $$(docker compose ps -q app) php artisan view:clear && \
 	docker exec -it $$(docker compose ps -q app) php artisan cache:clear && \
+	docker exec -it $$(docker compose ps -q app) php artisan db:seed && \
 	echo "------------------------------------------" && \
 	echo "🚀 - Container db Running" && \
 	echo "🚀 - Container nginx Running" && \
