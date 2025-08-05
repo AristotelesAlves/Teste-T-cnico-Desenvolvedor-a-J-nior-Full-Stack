@@ -26,13 +26,10 @@ export const useDepartmentStore = defineStore('department', {
     allDepartments: (state) => {
       return Array.from(state.departments.values())
     },
-    // Novo getter para retornar os dados corretos baseado no contexto
     getCurrentDepartments: (state) => {
-      // Se há resultados de busca, retorna eles
       if (state.searchResults.length > 0) {
         return state.searchResults
       }
-      // Caso contrário, retorna os departamentos da página atual
       const ids = state.departmentIdsByPage.get(state.currentPage) || []
       return ids.map(id => state.departments.get(id)).filter(Boolean)
     },
@@ -127,23 +124,28 @@ export const useDepartmentStore = defineStore('department', {
 
     async createDepartment(data) {
       const response = await DepartmentService.create(data)
-      const newDepartment = response.Result
-      this.departments.set(newDepartment.id, newDepartment)
-
+      const newDepartment = response
+      
+      const resultPina =  this.departments.set(newDepartment.id, newDepartment)
+      console.log('Resposta',resultPina)
       if (this.loadedPages.has(this.totalPages)) {
         this.loadedPages.delete(this.totalPages)
       }
       this.totalItems++
     },
 
-    async updateDepartment(id, data) {
-      const response = await DepartmentService.update(id, data)
-      const updatedDepartment = response.data
+    async updateItem(id, data) {
+      const response = await ItemService.update(id, data)
 
-      if (this.departments.has(id)) {
-        this.departments.set(id, updatedDepartment)
+      const oldDepartment = this.departments.get(id) 
+      if (oldDepartment) {
+        this.departments.set(id, {
+          ...oldItem,
+          ...data 
+        })
       }
-      return updatedDepartment
+
+      return updatedItem
     },
 
     async deleteDepartment(id) {
