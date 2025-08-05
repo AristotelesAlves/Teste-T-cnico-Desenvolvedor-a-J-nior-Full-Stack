@@ -4,6 +4,26 @@ Sistema full stack com Laravel 11 (PHP 8.3) no back-end e Vue 3 + TailwindCSS no
 
 ---
 
+## 📚 Sumário
+
+- [🚀 Tecnologias Utilizadas](#-tecnologias-utilizadas)
+- [⚙️ Configuração do Projeto](#️-configuração-do-projeto)
+  - [1️⃣ Clonar o repositório](#1️⃣-clonar-o-repositório)
+  - [2️⃣ Copiar arquivos de ambiente](#2️⃣-copiar-arquivos-de-ambiente)
+  - [🔐 Variáveis de Ambiente (.env)](#-variáveis-de-ambiente-env)
+  - [3️⃣ Inícia o projeto](#3️⃣-inícia-o-projeto)
+- [✅ Testes e Qualidade de Código](#-testes-e-qualidade-de-codigo)
+  - [📦 Execução dos Testes](#-execução-dos-testes)
+  - [🧪 Exemplo de Saída dos Testes](#-exemplo-de-saída-dos-testes)
+  - [✅ Cobertura de Testes](-cobertura-de-testes)
+  - [🧪 Exemplo de Saída](#-exemplo-de-saída)
+  - [✅ Análise Estática com PHPStan](#-análise-estática-com-phpstan)
+  - [🧪 Exemplo de Saída](#-exemplo-de-saída-1)
+- [📖 Documentação da API](#-documentação-da-api)
+- [🖼️ Preview do Front-end](#-preview-do-front-end)
+
+---
+
 ## 🚀 Tecnologias Utilizadas
 
 - **PHP 8.3 + Laravel 11**
@@ -96,4 +116,9 @@ Na raiz do projeto se encontra a documentação em HTML e Markdown.
 api-docs.html
 api-doc.md
 ```
+## 🖼️ Preview do Front-end
+
+A aplicação conta com um painel responsivo, leve e funcional.
+
+<img width="1906" height="960" alt="image" src="https://github.com/user-attachments/assets/133facce-9bac-469e-be96-e857014b6d65" />
 
