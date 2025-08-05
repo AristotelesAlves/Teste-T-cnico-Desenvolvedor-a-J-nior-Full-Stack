@@ -138,11 +138,15 @@ export const useItemStore = defineStore('items', {
 
     async updateItem(id, data) {
       const response = await ItemService.update(id, data)
-      const updatedItem = response.data
 
-      if (this.items.has(id)) {
-        this.items.set(id, updatedItem)
+      const oldItem = this.items.get(id) // Corrigido aqui
+      if (oldItem) {
+        this.items.set(id, {
+          ...oldItem,
+          ...data // Atualiza os campos do item com os dados novos
+        })
       }
+
       return updatedItem
     },
 
