@@ -243,10 +243,6 @@ async function handleUpdateStatus(id) {
         
         department.status = newStatus
         
-        console.log(`Status do departamento ${id} atualizado para: ${newStatus}`)
-        
-        console.log(`Departamento ${department.name} foi ${statusText} com sucesso!`)
-        
     } catch (error) {
         console.error('Erro ao atualizar status:', error)
         alert('Erro ao atualizar status do departamento')
