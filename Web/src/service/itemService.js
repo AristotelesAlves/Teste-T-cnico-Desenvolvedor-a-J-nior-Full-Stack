@@ -1,6 +1,6 @@
 import { BaseApi } from './baseApi'; 
 
-export const DepartmentService = {
+export const ItemService = {
   async getAll(filters = {page: 1}) {
     try {
       const filterParams = {
@@ -21,50 +21,50 @@ export const DepartmentService = {
         .filter(Boolean)
         .join('&');
 
-      const departments = await BaseApi.get(`/items?${query}`);
-      return departments;
+      const items = await BaseApi.get(`items?${query}`);
+      return items;
     } catch (error) {
-      console.error('Erro ao buscar departamentos:', error);
+      console.error('Erro ao buscar items:', error);
       throw error;
     }
   },
 
   async getById(id) {
     try {
-      const department = await BaseApi.get(`/items/${id}`);
-      return department;
+      const item = await BaseApi.get(`items/${id}`);
+      return item;
     } catch (error) {
-      console.error(`Erro ao buscar o departamento com ID ${id}:`, error);
+      console.error(`Erro ao buscar o item com ID ${id}:`, error);
       throw error;
     }
   },
 
   async create(data) {
     try {
-      const newDepartment = await BaseApi.post('departments', data);
-      return newDepartment;
+      const newItem = await BaseApi.post('items', data);
+      return newItem;
     } catch (error) {
-      console.error('Erro ao criar departamento:', error);
+      console.error('Erro ao criar item:', error);
       throw error;
     }
   },
 
   async update(id, data) {
     try {
-      const updatedDepartment = await BaseApi.update(`/items/${id}`, data);
-      return updatedDepartment;
+      const updatedItem = await BaseApi.update(`items/${id}`, data);
+      return updatedItem;
     } catch (error) {
-      console.error(`Erro ao atualizar o departamento com ID ${id}:`, error);
+      console.error(`Erro ao atualizar o item com ID ${id}:`, error);
       throw error;
     }
   },
 
   async delete(id) {
     try {
-      const response = await BaseApi.delete(`/items/${id}`);
+      const response = await BaseApi.delete(`items/${id}`);
       return response;
     } catch (error) {
-      console.error(`Erro ao excluir o departamento com ID ${id}:`, error);
+      console.error(`Erro ao excluir o item com ID ${id}:`, error);
       throw error;
     }
   }
