@@ -308,7 +308,6 @@ async function handleSalve() {
             default:
                 break
         }
-        console.log(error.response.data.message)
         Toastify({
             text: message,
             duration: 3000,
