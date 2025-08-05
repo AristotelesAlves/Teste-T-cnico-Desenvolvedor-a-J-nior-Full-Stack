@@ -230,12 +230,11 @@ function handleAction(action) {
 
 async function handleUpdateStatus(id) {
     try {
-        const item = itemStore.items.get(id) || 
-                    itemStore.searchResults.find(i => i.id === id)
-        
+        console.log(id)
+        const item = itemStore.items.get(id) || itemStore.searchResults.find(i => i.id === id)
+        console.log('carregando item')
+
         if (!item) {
-            console.error('Item não encontrado:', id)
-            alert('Item não encontrado')
             return
         }
         
@@ -251,7 +250,6 @@ async function handleUpdateStatus(id) {
         
     } catch (error) {
         console.error('Erro ao atualizar status:', error)
-        alert('Erro ao atualizar status do item')
     }
 }
 
