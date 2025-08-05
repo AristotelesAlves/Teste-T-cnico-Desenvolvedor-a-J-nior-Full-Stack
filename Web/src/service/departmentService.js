@@ -30,7 +30,6 @@ export const DepartmentService = {
   async getById(id) {
     try {
       const department = await BaseApi.get(`departments/${id}`)
-      console.log('Departamento get', department)
       return department
     } catch (error) {
       console.error(`Erro ao buscar o departamento com ID ${id}:`, error)
