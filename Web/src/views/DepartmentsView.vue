@@ -44,7 +44,7 @@
                         <th class="px-6 py-4 text-center">QT.Itens</th>
                         <th class="px-6 py-4">DT.Criação</th>
                         <th class="px-6 py-4 text-center">Status</th>
-                        <th class="px-6 py-4 text-center">Actions</th>
+                        <th class="px-6 py-4 text-center">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -276,10 +276,17 @@ async function handleDelete(id) {
     }
 }
 
-function closeDepartment() {
+async function closeDepartment() {
     showModal.value.show = false
     showModal.value.type = null
     showModal.value.id = null
+
+    const filters = {
+    page: Number(route.query.page ?? 1),
+    ...(route.query.search ? { name: route.query.search } : {}),
+    ...(route.query.status ? { status: route.query.status } : {})
+  }
+  await departmentStore.fetchDepartments(filters)
 }
 
 </script>
