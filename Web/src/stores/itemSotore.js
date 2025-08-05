@@ -36,6 +36,11 @@ export const useItemStore = defineStore('items', {
       const ids = state.itemIdsByPage.get(state.currentPage) || []
       return ids.map(id => state.items.get(id)).filter(Boolean)
     },
+    getItemsByDepartment: (state) => (departmentId) => {
+      return Array.from(state.items.values()).filter(
+        item => item.department_id === departmentId
+      )
+    }
   },
 
   actions: {

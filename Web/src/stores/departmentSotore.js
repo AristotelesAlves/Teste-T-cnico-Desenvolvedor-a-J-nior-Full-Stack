@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { DepartmentService } from '@/service/departmentService'
+import { useItemStore } from '@/stores/itemSotore'
 
 export const useDepartmentStore = defineStore('department', {
   state: () => ({
@@ -167,24 +168,46 @@ export const useDepartmentStore = defineStore('department', {
 
     async updateDepartmentStatus(id, status) {
       console.log('updateDepartmentStatus chamado:', { id, status })
-      
+    
+      // Atualiza no backend
       await DepartmentService.updateStatus(id, status)
-      
-      // Atualizar no cache normal
+    
+      // Atualiza o departamento no Map, criando um novo objeto para reatividade
       const departmentToUpdate = this.departments.get(id)
       if (departmentToUpdate) {
-        departmentToUpdate.status = status
-        this.departments.set(id, departmentToUpdate)
-        console.log('Departamento atualizado no cache:', departmentToUpdate)
+        const updatedDepartment = { ...departmentToUpdate, status }
+        this.departments.set(id, updatedDepartment)
+    
+        // Força Vue detectar a mudança no Map (cria uma nova referência)
+        this.departments = new Map(this.departments)
+        console.log('Departamento atualizado no cache:', updatedDepartment)
       }
-      
+    
+      // Atualiza o array searchResults, usando splice para reatividade
       const searchResultIndex = this.searchResults.findIndex(d => d.id === id)
       if (searchResultIndex !== -1) {
-        this.searchResults[searchResultIndex].status = status
-        console.log('Departamento atualizado nos searchResults:', this.searchResults[searchResultIndex])
+        const updatedDepartment = { ...this.searchResults[searchResultIndex], status }
+        this.searchResults.splice(searchResultIndex, 1, updatedDepartment)
+        console.log('Departamento atualizado nos searchResults:', updatedDepartment)
       }
-      
-      console.log('Status atualizado com sucesso')
+    
+      const itemStore = useItemStore()
+
+      const items = computed(() =>
+        itemStore.getItemsByDepartment(props.departmentId) // ou `id` do dept atual
+      )
+
+      for (const [itemId, item] of itemStore.items.entries()) {
+        if (item.department_id === id) {
+          const updatedItem = { ...item, department_status: status }
+          itemStore.items.set(itemId, updatedItem)
+        }
+      }
+      itemStore.items = new Map(itemStore.items)
+
+// ⚠️ Forçar reatividade
+itemStore.items = new Map(itemStore.items)
+      console.log('Itens atualizados com novo status do departamento')
     },
 
     async toggleDepartmentStatus(id, newStatus) {
