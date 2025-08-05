@@ -208,7 +208,6 @@ function openModalItem(type, id = null) {
 }
 
 function handleAction(action) {
-    console.log('Action:', action)
     
     switch (action.name) {
         case 'view':
@@ -224,15 +223,12 @@ function handleAction(action) {
             handleDelete(action.id)
             break
         default:
-            console.log('Ação não implementada:', action.name)
     }
 }
 
 async function handleUpdateStatus(id) {
     try {
-        console.log(id)
         const item = itemStore.items.get(id) || itemStore.searchResults.find(i => i.id === id)
-        console.log('carregando item')
 
         if (!item) {
             return
@@ -245,9 +241,6 @@ async function handleUpdateStatus(id) {
         
         item.status = newStatus
         
-        console.log(`Status do item ${id} atualizado para: ${newStatus}`)
-        console.log(`Item ${item.name} foi ${statusText} com sucesso!`)
-        
     } catch (error) {
         console.error('Erro ao atualizar status:', error)
     }
@@ -257,8 +250,6 @@ async function handleDelete(id) {
     if (confirm('Tem certeza que deseja excluir este item?')) {
         try {
             await itemStore.deleteItem(id)
-            console.log('Item excluído:', id)
-            console.log('Item excluído com sucesso!')
             
         } catch (error) {
             console.error('Erro ao excluir item:', error)

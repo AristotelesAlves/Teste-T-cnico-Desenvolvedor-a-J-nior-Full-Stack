@@ -1,5 +1,12 @@
 <script setup>
-  import { RouterLink, RouterView } from 'vue-router'
+import { onMounted } from 'vue';
+import { RouterLink, RouterView, useRouter } from 'vue-router'
+
+  const router = useRouter();
+
+  onMounted(() => {
+    router.push('/departments')
+  });
 </script>
 
 <template>
@@ -24,3 +31,4 @@
     <p>&copy; Desenvolvido por Aristóteles Alves.</p>
   </footer>
 </template>
+
