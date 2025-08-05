@@ -127,7 +127,7 @@ export const useItemStore = defineStore('items', {
 
     async createItem(data) {
       const response = await ItemService.create(data)
-      const newItem = response.Result || response.data
+      const newItem = response
       this.items.set(newItem.id, newItem)
 
       if (this.loadedPages.has(this.totalPages)) {
