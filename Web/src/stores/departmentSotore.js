@@ -45,7 +45,6 @@ export const useDepartmentStore = defineStore('department', {
 
       if (hasFilters) {
         try {
-          console.log('fetching departments with filters')
           const response = await DepartmentService.getAll(filters)
           this.searchResults = response.data
           this.currentPage = response.current_page
@@ -64,7 +63,6 @@ export const useDepartmentStore = defineStore('department', {
       this.searchResults = []
 
       if (this.loadedPages.has(page)) {
-        console.log('Using cache for page:', page)
         this.currentPage = page
         this.totalPages = this.cachedTotalPages
         this.totalItems = this.cachedTotalItems
@@ -72,9 +70,7 @@ export const useDepartmentStore = defineStore('department', {
         return
       }
 
-      // Fazer a requisição para carregar a página
       try {
-        console.log('fetching departments for page:', page)
         const response = await DepartmentService.getAll({ page })
         const departmentsFromApi = response.data
         const departmentIds = []
@@ -91,11 +87,9 @@ export const useDepartmentStore = defineStore('department', {
         this.totalPages = response.last_page
         this.totalItems = response.total
         
-        // Atualizar cache
         this.cachedTotalPages = response.last_page
         this.cachedTotalItems = response.total
-        
-        console.log('Cached totalPages:', this.cachedTotalPages, 'totalItems:', this.cachedTotalItems)
+
       } catch (error) {
         this.error = 'Erro ao buscar departamentos.'
         console.error(error)
@@ -128,7 +122,6 @@ export const useDepartmentStore = defineStore('department', {
       const newDepartment = response
       
       const resultPina =  this.departments.set(newDepartment.id, newDepartment)
-      console.log('Resposta',resultPina)
       if (this.loadedPages.has(this.totalPages)) {
         this.loadedPages.delete(this.totalPages)
       }
@@ -167,34 +160,26 @@ export const useDepartmentStore = defineStore('department', {
     },
 
     async updateDepartmentStatus(id, status) {
-      console.log('updateDepartmentStatus chamado:', { id, status })
-    
-      // Atualiza no backend
       await DepartmentService.updateStatus(id, status)
     
-      // Atualiza o departamento no Map, criando um novo objeto para reatividade
       const departmentToUpdate = this.departments.get(id)
       if (departmentToUpdate) {
         const updatedDepartment = { ...departmentToUpdate, status }
         this.departments.set(id, updatedDepartment)
-    
-        // Força Vue detectar a mudança no Map (cria uma nova referência)
+
         this.departments = new Map(this.departments)
-        console.log('Departamento atualizado no cache:', updatedDepartment)
       }
-    
-      // Atualiza o array searchResults, usando splice para reatividade
+
       const searchResultIndex = this.searchResults.findIndex(d => d.id === id)
       if (searchResultIndex !== -1) {
         const updatedDepartment = { ...this.searchResults[searchResultIndex], status }
         this.searchResults.splice(searchResultIndex, 1, updatedDepartment)
-        console.log('Departamento atualizado nos searchResults:', updatedDepartment)
       }
     
       const itemStore = useItemStore()
 
       const items = computed(() =>
-        itemStore.getItemsByDepartment(props.departmentId) // ou `id` do dept atual
+        itemStore.getItemsByDepartment(props.departmentId) 
       )
 
       for (const [itemId, item] of itemStore.items.entries()) {
@@ -205,22 +190,19 @@ export const useDepartmentStore = defineStore('department', {
       }
       itemStore.items = new Map(itemStore.items)
 
-// ⚠️ Forçar reatividade
-itemStore.items = new Map(itemStore.items)
-      console.log('Itens atualizados com novo status do departamento')
+    itemStore.items = new Map(itemStore.items)
     },
 
     async toggleDepartmentStatus(id, newStatus) {
       await this.updateDepartmentStatus(id, newStatus)
     },
 
-    // Limpar estado de busca
+
     clearSearchResults() {
       this.searchResults = []
       this.error = null
     },
 
-    // Limpar cache quando necessário
     clearCache() {
       this.departments.clear()
       this.departmentIdsByPage.clear()
