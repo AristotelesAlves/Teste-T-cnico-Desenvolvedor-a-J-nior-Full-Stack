@@ -10,9 +10,9 @@ Sistema full stack com Laravel 11 (PHP 8.3) no back-end e Vue 3 + TailwindCSS no
 - **MySQL 8** (via Docker)
 - **Vue 3 + Vite**
 - **TailwindCSS**
-- **Xdebug (cobertura de código com PHPUnit) **
 - **Pinia + Axios**
 - **PHPUnit (testes)**
+- - **Xdebug (cobertura de código com PHPUnit)**
 - **PHPStan (nível 7)**
 - **NGINX**
 - **Docker**
@@ -89,3 +89,11 @@ make phpstan
 ```
 ### 🧪 Exemplo de Saída
 <img width="970" height="147" alt="image" src="https://github.com/user-attachments/assets/d7a53e63-fea0-40ae-b73a-ce6d78666555" />
+
+## 📖 Documentação da API
+Na raiz do projeto se encontra a documentação em HTML e Markdown.
+```bash
+api-docs.html
+api-doc.md
+```
+
