@@ -300,8 +300,17 @@ async function handleSalve() {
         handleCancel()
     } catch (error) {
         console.error('Erro ao salvar item:', error)
+        let message = 'Erro ao salvar item'
+        switch (error.response.data.message){
+            case 'The name has already been taken.':
+                message = 'Já existe um item com esse nome!'
+                break
+            default:
+                break
+        }
+        console.log(error.response.data.message)
         Toastify({
-            text: "Erro ao salvar item",
+            text: message,
             duration: 3000,
             gravity: "top",
             position: "right",
