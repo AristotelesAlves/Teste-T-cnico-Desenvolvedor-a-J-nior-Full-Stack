@@ -13,7 +13,6 @@ export const useItemStore = defineStore('items', {
     currentPage: 1,
     totalPages: 1,
     totalItems: 0,
-    // Cache para totalPages e totalItems
     cachedTotalPages: 1,
     cachedTotalItems: 0,
   }),
@@ -26,13 +25,10 @@ export const useItemStore = defineStore('items', {
     allItems: (state) => {
       return Array.from(state.items.values())
     },
-    // Novo getter para retornar os dados corretos baseado no contexto
     getCurrentItems: (state) => {
-      // Se há resultados de busca, retorna eles
       if (state.searchResults.length > 0) {
         return state.searchResults
       }
-      // Caso contrário, retorna os items da página atual
       const ids = state.itemIdsByPage.get(state.currentPage) || []
       return ids.map(id => state.items.get(id)).filter(Boolean)
     },
@@ -52,7 +48,6 @@ export const useItemStore = defineStore('items', {
 
       if (hasFilters) {
         try {
-          console.log('fetching items with filters')
           const response = await ItemService.getAll(filters)
           this.searchResults = response.data
           this.currentPage = response.current_page
@@ -71,7 +66,6 @@ export const useItemStore = defineStore('items', {
       this.searchResults = []
 
       if (this.loadedPages.has(page)) {
-        console.log('Using cache for page:', page)
         this.currentPage = page
         this.totalPages = this.cachedTotalPages
         this.totalItems = this.cachedTotalItems
@@ -79,9 +73,8 @@ export const useItemStore = defineStore('items', {
         return
       }
 
-      // Fazer a requisição para carregar a página
+
       try {
-        console.log('fetching items for page:', page)
         const response = await ItemService.getAll({ page })
         const itemsFromApi = response.data
         const itemIds = []
@@ -98,11 +91,9 @@ export const useItemStore = defineStore('items', {
         this.totalPages = response.last_page
         this.totalItems = response.total
         
-        // Atualizar cache
+
         this.cachedTotalPages = response.last_page
         this.cachedTotalItems = response.total
-        
-        console.log('Cached totalPages:', this.cachedTotalPages, 'totalItems:', this.cachedTotalItems)
       } catch (error) {
         this.error = 'Erro ao buscar items.'
         console.error(error)
@@ -144,11 +135,11 @@ export const useItemStore = defineStore('items', {
     async updateItem(id, data) {
       const response = await ItemService.update(id, data)
 
-      const oldItem = this.items.get(id) // Corrigido aqui
+      const oldItem = this.items.get(id) 
       if (oldItem) {
         this.items.set(id, {
           ...oldItem,
-          ...data // Atualiza os campos do item com os dados novos
+          ...data 
         })
       }
 
@@ -172,13 +163,12 @@ export const useItemStore = defineStore('items', {
       }
     },
 
-    // Limpar estado de busca
+
     clearSearchResults() {
       this.searchResults = []
       this.error = null
     },
 
-    // Limpar cache quando necessário
     clearCache() {
       this.items.clear()
       this.itemIdsByPage.clear()
