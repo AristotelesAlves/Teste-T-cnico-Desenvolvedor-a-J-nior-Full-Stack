@@ -73,6 +73,7 @@ docker exec -it nome-do-container-php php artisan test
 ### 🧪 Exemplo de Saída dos Testes
 <img width="540" height="971" alt="image" src="https://github.com/user-attachments/assets/a19c890b-0d9e-4346-b8f9-337fdba51910" />
 ---
+
 ### ✅ Cobertura de Testes
 Para visualizar a cobertura de testes, você pode gerar um relatório com o seguinte comando:
 ```bash
@@ -80,7 +81,7 @@ make xbug
 ```
 ### 🧪 Exemplo de Saída
 <img width="442" height="557" alt="image" src="https://github.com/user-attachments/assets/006c75ef-fb81-469c-867f-fc1ca5c8450b" />
----
+
 ### ✅ Análise Estática com PHPStan
 O projeto utiliza o PHPStan (nível 7) para análise estática do código:
 ```bash
