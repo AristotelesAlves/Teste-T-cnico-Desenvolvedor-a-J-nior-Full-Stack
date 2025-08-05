@@ -276,10 +276,17 @@ async function handleDelete(id) {
     }
 }
 
-function closeDepartment() {
+async function closeDepartment() {
     showModal.value.show = false
     showModal.value.type = null
     showModal.value.id = null
+
+    const filters = {
+    page: Number(route.query.page ?? 1),
+    ...(route.query.search ? { name: route.query.search } : {}),
+    ...(route.query.status ? { status: route.query.status } : {})
+  }
+  await departmentStore.fetchDepartments(filters)
 }
 
 </script>
