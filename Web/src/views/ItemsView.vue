@@ -129,4 +129,26 @@ function handleSearch(event) {
   });
 }
 
+
+function handleAction(action) {
+    console.log('Action:', action)
+    
+    switch (action.name) {
+        case 'view':
+            openModalItem('view', action.id)
+            break
+        case 'update':
+            openModalItem('update', action.id)
+            break
+        case 'updateStatus':
+            handleUpdateStatus(action.id)
+            break
+        case 'delete':
+            handleDelete(action.id)
+            break
+        default:
+            console.log('Ação não implementada:', action.name)
+    }
+}
+
 </script>
