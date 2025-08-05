@@ -42,7 +42,7 @@ class ItemsController extends Controller
 
     public function show(int $id): JsonResponse
     {
-        $item = Items::with('departments')->find($id);
+        $item = Items::with('department')->find($id);
 
         if(!$item){
             return response()->json(
