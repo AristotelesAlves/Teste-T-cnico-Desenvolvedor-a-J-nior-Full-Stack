@@ -140,7 +140,6 @@ const form = reactive({
 
 const loading = ref(false)
 
-// Watch para carregar dados quando o modal abrir
 watch(() => props.showModal, async (isOpen) => {
     if (isOpen && props.id && (props.typeModal === 'view' || props.typeModal === 'update')) {
         await loadDepartmentData()
@@ -185,7 +184,6 @@ function handleCancel() {
     }
     loading.value = false
     emitClose('close')
-    console.log('Finalizado')
 }
 
 function handleSalve() {
@@ -264,7 +262,6 @@ async function create() {
                 message = 'Por favor, digite o nome do departamento!'
                 break
             default:
-                console.log(error.response?.data?.message)
                 message = 'Erro desconhecido'
         }
 
@@ -292,18 +289,11 @@ async function handleToggleStatus() {
         const newStatus = dataResponse.value.status === 'active' ? 'inactive' : 'active'
         const statusText = newStatus === 'active' ? 'ativado' : 'desativado'
         
-        console.log('Alterando status do departamento:', {
-            id: props.id,
-            currentStatus: dataResponse.value.status,
-            newStatus: newStatus
-        })
         
         await departmentStore.toggleDepartmentStatus(props.id, newStatus)
         
-        // Atualizar estado local
+
         dataResponse.value.status = newStatus
-        
-        console.log('Status alterado com sucesso para:', newStatus)
         
         Toastify({
             text: `Departamento ${statusText} com sucesso!`,
