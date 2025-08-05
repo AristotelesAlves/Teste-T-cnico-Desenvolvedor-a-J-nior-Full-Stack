@@ -44,7 +44,7 @@
                         <th class="px-6 py-4 text-center">QT.Itens</th>
                         <th class="px-6 py-4">DT.Criação</th>
                         <th class="px-6 py-4 text-center">Status</th>
-                        <th class="px-6 py-4 text-center">Actions</th>
+                        <th class="px-6 py-4 text-center">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
