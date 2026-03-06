@@ -13,8 +13,7 @@ class ItemsController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        $query = Items::query();
-
+        $query = Items::with('department');
         $filters = [
             'name' => fn($value) => $query->where('name', 'like', '%' . $value . '%'),
             'department_id' => fn($value) => $query->where('department_id', $value),
@@ -43,7 +42,7 @@ class ItemsController extends Controller
 
     public function show(int $id): JsonResponse
     {
-        $item = Items::find($id);
+        $item = Items::with('department')->find($id);
 
         if(!$item){
             return response()->json(
